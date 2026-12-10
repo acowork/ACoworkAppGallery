@@ -6,3 +6,6 @@ venv/
 Thumbs.db
 *.egg-info/
 .pytest_cache/
+
+# local gallery snapshot built by hand, not a source artifact
+build/gallery-local/
