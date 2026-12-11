@@ -16,11 +16,11 @@
     "productivity"
   ],
   "icon": "assets/icon.png",
-  "latest_version": "0.24.4",
+  "latest_version": "0.25.1",
   "package": {
-    "url": "https://github.com/acowork/vectorcraft-app/releases/download/v0.24.4-acowork/vectorcraft-0.24.4-windows-x86_64.app.zip",
-    "sha256": "b3cb4bb158e6d16f7cc84816be93db89c0adf40872604570d47f9c89f9479e35",
-    "size_bytes": 76868322,
+    "url": "https://github.com/acowork/vectorcraft-app/releases/download/v0.25.1-acowork/vectorcraft-0.25.1-windows-x86_64.app.zip",
+    "sha256": "4da3f5cefeb7542439903697aac389cbcff26850958f35281ac3776901d6aabd",
+    "size_bytes": 171009986,
     "platforms": [
       "windows-x86_64"
     ]

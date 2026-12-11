@@ -16,11 +16,11 @@
     "documents"
   ],
   "icon": "assets/icon.png",
-  "latest_version": "0.18.4",
+  "latest_version": "0.20.2",
   "package": {
-    "url": "https://github.com/acowork/wordcraft-app/releases/download/v0.18.4-acowork/wordcraft-0.18.4-windows-x86_64.app.zip",
-    "sha256": "117f51741ef9d58dd4c9392f4894436b09d09b9f7b266af1b8a9ff5ede4e9080",
-    "size_bytes": 38223200,
+    "url": "https://github.com/acowork/wordcraft-app/releases/download/v0.20.2-acowork/wordcraft-0.20.2-windows-x86_64.app.zip",
+    "sha256": "49409c17b82f236eef2aaa7f4f16c1a6fdb990137188aa42ae1e0b02bf651228",
+    "size_bytes": 111819823,
     "platforms": [
       "windows-x86_64"
     ]

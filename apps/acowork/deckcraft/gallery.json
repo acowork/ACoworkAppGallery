@@ -16,11 +16,11 @@
     "presentations"
   ],
   "icon": "assets/icon.png",
-  "latest_version": "0.19.3",
+  "latest_version": "0.20.0",
   "package": {
-    "url": "https://github.com/acowork/deckcraft-app/releases/download/v0.19.3-acowork/deckcraft-0.19.3-windows-x86_64.app.zip",
-    "sha256": "b996ffccb7f294a08284a305d1568d919f08b415240d9a0bf07be4a22f4d25ad",
-    "size_bytes": 62721208,
+    "url": "https://github.com/acowork/deckcraft-app/releases/download/v0.20.0-acowork/deckcraft-0.20.0-windows-x86_64.app.zip",
+    "sha256": "02cb8e898a31bdadae8b59fcfd4ad5dab22c9169d1a6f128ce9e4a9318128fae",
+    "size_bytes": 82538928,
     "platforms": [
       "windows-x86_64"
     ]

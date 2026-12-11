@@ -16,11 +16,11 @@
     "productivity"
   ],
   "icon": "assets/icon.png",
-  "latest_version": "0.18.2",
+  "latest_version": "0.20.0",
   "package": {
-    "url": "https://github.com/acowork/figcraft-app/releases/download/v0.18.2-acowork/figcraft-0.18.2-windows-x86_64.app.zip",
-    "sha256": "c59578d73ceaf525eaf957bf6bc0d0d0958c543ec8d111dd821adf7aad2acfd3",
-    "size_bytes": 31685517,
+    "url": "https://github.com/acowork/figcraft-app/releases/download/v0.20.0-acowork/figcraft-0.20.0-windows-x86_64.app.zip",
+    "sha256": "1ae320c129695895a037413ddd3871f0b6e48cb48c87c22977d30bfe787423e2",
+    "size_bytes": 92472963,
     "platforms": [
       "windows-x86_64"
     ]

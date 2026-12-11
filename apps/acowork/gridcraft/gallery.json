@@ -16,11 +16,11 @@
     "spreadsheets"
   ],
   "icon": "assets/icon.png",
-  "latest_version": "0.19.4",
+  "latest_version": "0.20.0",
   "package": {
-    "url": "https://github.com/acowork/gridcraft-app/releases/download/v0.19.4-acowork/gridcraft-0.19.4-windows-x86_64.app.zip",
-    "sha256": "1373ef5c4763b462b2e535114ce80239af242b4dbaba9bc06e989a84bb07cffb",
-    "size_bytes": 17935644,
+    "url": "https://github.com/acowork/gridcraft-app/releases/download/v0.20.0-acowork/gridcraft-0.20.0-windows-x86_64.app.zip",
+    "sha256": "46b1e0cabaa40bd501cc87d5e5181a4a5b31cf59df34a5afe5af1bb34ab968e9",
+    "size_bytes": 37388816,
     "platforms": [
       "windows-x86_64"
     ]

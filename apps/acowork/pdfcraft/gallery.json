@@ -16,11 +16,11 @@
     "documents"
   ],
   "icon": "assets/icon.png",
-  "latest_version": "0.21.5",
+  "latest_version": "0.23.1",
   "package": {
-    "url": "https://github.com/acowork/pdfcraft-app/releases/download/v0.21.5-acowork/pdfcraft-0.21.5-windows-x86_64.app.zip",
-    "sha256": "704e65a074e90bee4b530063186e73d73488dac732657be342b572f8654c8e9b",
-    "size_bytes": 42797563,
+    "url": "https://github.com/acowork/pdfcraft-app/releases/download/v0.23.1-acowork/pdfcraft-0.23.1-windows-x86_64.app.zip",
+    "sha256": "f597e8d5dfcbf51f6bf18b4b2754475dcebb4641e2bb62f97338ce3e16227ee1",
+    "size_bytes": 108134105,
     "platforms": [
       "windows-x86_64"
     ]
