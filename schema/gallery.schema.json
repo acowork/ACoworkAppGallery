@@ -42,34 +42,46 @@
     },
     "latest_version": { "type": ["string", "null"] },
     "package": {
+      "description": "The primary build. A client that predates `packages` reads only this field, so it stays populated.",
       "oneOf": [
         { "type": "null" },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["url", "sha256"],
-          "properties": {
-            "url": { "type": "string", "format": "uri" },
-            "sha256": {
-              "type": "string",
-              "pattern": "^[a-fA-F0-9]{64}$"
-            },
-            "size_bytes": { "type": ["integer", "null"], "minimum": 0 },
-            "platforms": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "enum": [
-                  "windows-x86_64",
-                  "linux-x86_64",
-                  "macos-aarch64",
-                  "macos-x86_64"
-                ]
-              }
-            }
+        { "$ref": "#/$defs/package" }
+      ]
+    },
+    "packages": {
+      "type": ["object", "null"],
+      "description": "Per-platform builds keyed by the platform token they are for (windows-x86_64, macos-aarch64, …). Additive: an entry without it resolves through `package` exactly as before. A key counts as a platform declaration, so a build listed here with no `platforms` of its own is still scoped to that key.",
+      "propertyNames": {
+        "enum": ["windows-x86_64", "linux-x86_64", "macos-aarch64", "macos-x86_64"]
+      },
+      "additionalProperties": { "$ref": "#/$defs/package" }
+    }
+  },
+  "$defs": {
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "sha256"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "size_bytes": { "type": ["integer", "null"], "minimum": 0 },
+        "platforms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "windows-x86_64",
+              "linux-x86_64",
+              "macos-aarch64",
+              "macos-x86_64"
+            ]
           }
         }
-      ]
+      }
     }
   }
 }

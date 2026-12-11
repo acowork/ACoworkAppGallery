@@ -78,6 +78,7 @@ def main() -> int:
                 "icon": sync_icon(path.parent, data.get("icon"), source_path),
                 "latest_version": data.get("latest_version"),
                 "package": data.get("package"),
+                "packages": data.get("packages"),
                 "readme_md": readme_md,
                 "source_path": source_path,
             }

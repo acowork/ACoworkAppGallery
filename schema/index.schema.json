@@ -47,6 +47,11 @@
         "icon": { "type": ["string", "null"] },
         "latest_version": { "type": ["string", "null"] },
         "package": { "type": ["object", "null"] },
+        "packages": {
+          "type": ["object", "null"],
+          "description": "Per-platform builds keyed by platform token (windows-x86_64, macos-aarch64, …). Additive: a catalog without it resolves through `package`.",
+          "additionalProperties": { "type": "object" }
+        },
         "readme_md": { "type": "string" },
         "source_path": { "type": "string" }
       }

@@ -4,12 +4,14 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 APPS = ROOT / "apps"
 SCHEMA_PATH = ROOT / "schema" / "gallery.schema.json"
+SHA_RE = re.compile(r"^[a-fA-F0-9]{64}$")
 
 
 def main() -> int:
@@ -55,6 +57,30 @@ def main() -> int:
             icon_path = path.parent / icon
             if not icon_path.is_file():
                 errors.append(f"{path.relative_to(ROOT)}: icon not found: {icon}")
+        packages = data.get("packages")
+        if isinstance(packages, dict):
+            for token, block in packages.items():
+                where = f"{path.relative_to(ROOT)}: packages[{token!r}]"
+                if not isinstance(block, dict):
+                    errors.append(f"{where} must be an object")
+                    continue
+                sha = block.get("sha256")
+                if not isinstance(sha, str) or not SHA_RE.fullmatch(sha):
+                    errors.append(f"{where}.sha256 must be 64 hex characters")
+                size = block.get("size_bytes")
+                if size is not None and (not isinstance(size, int) or size <= 0):
+                    errors.append(f"{where}.size_bytes must be a positive integer")
+                declared = block.get("platforms")
+                if isinstance(declared, list) and declared and token not in declared:
+                    errors.append(f"{where}.platforms {declared} does not contain the key")
+            primary = data.get("package")
+            if isinstance(primary, dict) and packages:
+                urls = {(b or {}).get("url") for b in packages.values() if isinstance(b, dict)}
+                if primary.get("url") not in urls:
+                    errors.append(
+                        f"{path.relative_to(ROOT)}: package.url is not one of the packages builds — "
+                        "a client that predates `packages` would install something the entry no longer declares"
+                    )
 
     if errors:
         print("FAIL")

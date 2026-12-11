@@ -24,5 +24,15 @@
     "platforms": [
       "windows-x86_64"
     ]
+  },
+  "packages": {
+    "windows-x86_64": {
+      "url": "https://github.com/acowork/gridcraft-app/releases/download/v0.20.0-acowork/gridcraft-0.20.0-windows-x86_64.app.zip",
+      "sha256": "46b1e0cabaa40bd501cc87d5e5181a4a5b31cf59df34a5afe5af1bb34ab968e9",
+      "size_bytes": 37388816,
+      "platforms": [
+        "windows-x86_64"
+      ]
+    }
   }
 }
