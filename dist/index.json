@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-25T05:15:20Z",
+  "generated_at": "2026-12-11T07:45:58Z",
   "source": {
     "repository": "https://github.com/acowork/ACoworkAppGallery",
-    "commit": "7c248e2a526dc68ede4f433744e1d45ca761679d"
+    "commit": "e444684a6008c3a9c7639227b5d759fdcdfd7888"
   },
   "apps": [
     {
@@ -24,11 +24,11 @@
         "presentations"
       ],
       "icon": "https://gallery.acowork.ai/apps/acowork/deckcraft/assets/icon.png",
-      "latest_version": "0.19.3",
+      "latest_version": "0.20.0",
       "package": {
-        "url": "https://github.com/acowork/deckcraft-app/releases/download/v0.19.3-acowork/deckcraft-0.19.3-windows-x86_64.app.zip",
-        "sha256": "b996ffccb7f294a08284a305d1568d919f08b415240d9a0bf07be4a22f4d25ad",
-        "size_bytes": 62721208,
+        "url": "https://github.com/acowork/deckcraft-app/releases/download/v0.20.0-acowork/deckcraft-0.20.0-windows-x86_64.app.zip",
+        "sha256": "02cb8e898a31bdadae8b59fcfd4ad5dab22c9169d1a6f128ce9e4a9318128fae",
+        "size_bytes": 82538928,
         "platforms": [
           "windows-x86_64"
         ]
@@ -54,11 +54,11 @@
         "productivity"
       ],
       "icon": "https://gallery.acowork.ai/apps/acowork/figcraft/assets/icon.png",
-      "latest_version": "0.18.2",
+      "latest_version": "0.20.0",
       "package": {
-        "url": "https://github.com/acowork/figcraft-app/releases/download/v0.18.2-acowork/figcraft-0.18.2-windows-x86_64.app.zip",
-        "sha256": "c59578d73ceaf525eaf957bf6bc0d0d0958c543ec8d111dd821adf7aad2acfd3",
-        "size_bytes": 31685517,
+        "url": "https://github.com/acowork/figcraft-app/releases/download/v0.20.0-acowork/figcraft-0.20.0-windows-x86_64.app.zip",
+        "sha256": "1ae320c129695895a037413ddd3871f0b6e48cb48c87c22977d30bfe787423e2",
+        "size_bytes": 92472963,
         "platforms": [
           "windows-x86_64"
         ]
@@ -84,11 +84,11 @@
         "spreadsheets"
       ],
       "icon": "https://gallery.acowork.ai/apps/acowork/gridcraft/assets/icon.png",
-      "latest_version": "0.19.4",
+      "latest_version": "0.20.0",
       "package": {
-        "url": "https://github.com/acowork/gridcraft-app/releases/download/v0.19.4-acowork/gridcraft-0.19.4-windows-x86_64.app.zip",
-        "sha256": "1373ef5c4763b462b2e535114ce80239af242b4dbaba9bc06e989a84bb07cffb",
-        "size_bytes": 17935644,
+        "url": "https://github.com/acowork/gridcraft-app/releases/download/v0.20.0-acowork/gridcraft-0.20.0-windows-x86_64.app.zip",
+        "sha256": "46b1e0cabaa40bd501cc87d5e5181a4a5b31cf59df34a5afe5af1bb34ab968e9",
+        "size_bytes": 37388816,
         "platforms": [
           "windows-x86_64"
         ]
@@ -114,11 +114,11 @@
         "documents"
       ],
       "icon": "https://gallery.acowork.ai/apps/acowork/pdfcraft/assets/icon.png",
-      "latest_version": "0.21.5",
+      "latest_version": "0.23.1",
       "package": {
-        "url": "https://github.com/acowork/pdfcraft-app/releases/download/v0.21.5-acowork/pdfcraft-0.21.5-windows-x86_64.app.zip",
-        "sha256": "704e65a074e90bee4b530063186e73d73488dac732657be342b572f8654c8e9b",
-        "size_bytes": 42797563,
+        "url": "https://github.com/acowork/pdfcraft-app/releases/download/v0.23.1-acowork/pdfcraft-0.23.1-windows-x86_64.app.zip",
+        "sha256": "f597e8d5dfcbf51f6bf18b4b2754475dcebb4641e2bb62f97338ce3e16227ee1",
+        "size_bytes": 108134105,
         "platforms": [
           "windows-x86_64"
         ]
@@ -144,11 +144,11 @@
         "productivity"
       ],
       "icon": "https://gallery.acowork.ai/apps/acowork/vectorcraft/assets/icon.png",
-      "latest_version": "0.24.4",
+      "latest_version": "0.25.1",
       "package": {
-        "url": "https://github.com/acowork/vectorcraft-app/releases/download/v0.24.4-acowork/vectorcraft-0.24.4-windows-x86_64.app.zip",
-        "sha256": "b3cb4bb158e6d16f7cc84816be93db89c0adf40872604570d47f9c89f9479e35",
-        "size_bytes": 76868322,
+        "url": "https://github.com/acowork/vectorcraft-app/releases/download/v0.25.1-acowork/vectorcraft-0.25.1-windows-x86_64.app.zip",
+        "sha256": "4da3f5cefeb7542439903697aac389cbcff26850958f35281ac3776901d6aabd",
+        "size_bytes": 171009986,
         "platforms": [
           "windows-x86_64"
         ]
@@ -174,11 +174,11 @@
         "documents"
       ],
       "icon": "https://gallery.acowork.ai/apps/acowork/wordcraft/assets/icon.png",
-      "latest_version": "0.18.4",
+      "latest_version": "0.20.2",
       "package": {
-        "url": "https://github.com/acowork/wordcraft-app/releases/download/v0.18.4-acowork/wordcraft-0.18.4-windows-x86_64.app.zip",
-        "sha256": "117f51741ef9d58dd4c9392f4894436b09d09b9f7b266af1b8a9ff5ede4e9080",
-        "size_bytes": 38223200,
+        "url": "https://github.com/acowork/wordcraft-app/releases/download/v0.20.2-acowork/wordcraft-0.20.2-windows-x86_64.app.zip",
+        "sha256": "49409c17b82f236eef2aaa7f4f16c1a6fdb990137188aa42ae1e0b02bf651228",
+        "size_bytes": 111819823,
         "platforms": [
           "windows-x86_64"
         ]
