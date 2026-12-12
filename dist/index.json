@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T16:33:13Z",
+  "generated_at": "2026-12-12T14:33:12Z",
   "source": {
     "repository": "https://github.com/acowork/ACoworkAppGallery",
-    "commit": "6a613979b697f4e7f8e1e0b6e547dde4bd3e96fb"
+    "commit": "cb0e87185c7083a5d1097ab4444ed2c0861d0b08"
   },
   "apps": [
     {
@@ -102,6 +102,14 @@
           "size_bytes": 37388816,
           "platforms": [
             "windows-x86_64"
+          ]
+        },
+        "macos-aarch64": {
+          "url": "https://github.com/acowork/gridcraft-app/releases/download/v0.20.0-acowork/gridcraft-0.20.0-macos-aarch64.app.zip",
+          "sha256": "61563e857e57082cc078338c4bf9373ca9db9de9b66fb5d5bb207eb1e4348428",
+          "size_bytes": 37070998,
+          "platforms": [
+            "macos-aarch64"
           ]
         }
       },
