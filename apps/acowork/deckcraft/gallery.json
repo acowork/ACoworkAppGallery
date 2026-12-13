@@ -24,5 +24,23 @@
     "platforms": [
       "windows-x86_64"
     ]
+  },
+  "packages": {
+    "windows-x86_64": {
+      "url": "https://github.com/acowork/deckcraft-app/releases/download/v0.20.0-acowork/deckcraft-0.20.0-windows-x86_64.app.zip",
+      "sha256": "02cb8e898a31bdadae8b59fcfd4ad5dab22c9169d1a6f128ce9e4a9318128fae",
+      "size_bytes": 82538928,
+      "platforms": [
+        "windows-x86_64"
+      ]
+    },
+    "macos-aarch64": {
+      "url": "https://github.com/acowork/deckcraft-app/releases/download/v0.20.0-acowork/deckcraft-0.20.0-macos-aarch64.app.zip",
+      "sha256": "9e5655b87f9738d69e0e92fe3ae3251becfea6ea49c58b3da1439b40d7caaa15",
+      "size_bytes": 70748311,
+      "platforms": [
+        "macos-aarch64"
+      ]
+    }
   }
 }

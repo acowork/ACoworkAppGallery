@@ -24,5 +24,23 @@
     "platforms": [
       "windows-x86_64"
     ]
+  },
+  "packages": {
+    "windows-x86_64": {
+      "url": "https://github.com/acowork/pdfcraft-app/releases/download/v0.23.1-acowork/pdfcraft-0.23.1-windows-x86_64.app.zip",
+      "sha256": "f597e8d5dfcbf51f6bf18b4b2754475dcebb4641e2bb62f97338ce3e16227ee1",
+      "size_bytes": 108134105,
+      "platforms": [
+        "windows-x86_64"
+      ]
+    },
+    "macos-aarch64": {
+      "url": "https://github.com/acowork/pdfcraft-app/releases/download/v0.23.1-acowork/pdfcraft-0.23.1-macos-aarch64.app.zip",
+      "sha256": "6cad188655d828d11ecefd7a490310f6d10d04383181526599fb01326b27b965",
+      "size_bytes": 96507248,
+      "platforms": [
+        "macos-aarch64"
+      ]
+    }
   }
 }
