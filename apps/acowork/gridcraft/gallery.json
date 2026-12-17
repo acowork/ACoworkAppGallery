@@ -34,6 +34,14 @@
         "windows-x86_64"
       ]
     },
+    "linux-x86_64": {
+      "url": "https://github.com/acowork/gridcraft-app/releases/download/v0.20.0-acowork/gridcraft-0.20.0-linux-x86_64.app.zip",
+      "sha256": "865c7cd393dc99c26228215195deb7c34f61a3c964fabf666c41bdadff1f044a",
+      "size_bytes": 37700035,
+      "platforms": [
+        "linux-x86_64"
+      ]
+    },
     "macos-aarch64": {
       "url": "https://github.com/acowork/gridcraft-app/releases/download/v0.20.0-acowork/gridcraft-0.20.0-macos-aarch64.app.zip",
       "sha256": "61563e857e57082cc078338c4bf9373ca9db9de9b66fb5d5bb207eb1e4348428",

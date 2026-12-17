@@ -34,6 +34,14 @@
         "windows-x86_64"
       ]
     },
+    "linux-x86_64": {
+      "url": "https://github.com/acowork/wordcraft-app/releases/download/v0.20.2-acowork/wordcraft-0.20.2-linux-x86_64.app.zip",
+      "sha256": "e638f2f74ce524447335f6774c0eac81b3118c21b26f0530f79cf7a316bfcc8e",
+      "size_bytes": 79415944,
+      "platforms": [
+        "linux-x86_64"
+      ]
+    },
     "macos-aarch64": {
       "url": "https://github.com/acowork/wordcraft-app/releases/download/v0.20.2-acowork/wordcraft-0.20.2-macos-aarch64.app.zip",
       "sha256": "5840a0e1ddad78ae5c9e641cdd295437ef9e6c7ec5ca52d5b777aadd47cb6aa2",

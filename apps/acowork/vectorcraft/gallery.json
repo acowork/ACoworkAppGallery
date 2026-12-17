@@ -34,6 +34,14 @@
         "windows-x86_64"
       ]
     },
+    "linux-x86_64": {
+      "url": "https://github.com/acowork/vectorcraft-app/releases/download/v0.25.1-acowork/vectorcraft-0.25.1-linux-x86_64.app.zip",
+      "sha256": "62e5a09b307f97c04d55e53ee1d73846dc4b342f6870630e22f92d60f959424d",
+      "size_bytes": 135545781,
+      "platforms": [
+        "linux-x86_64"
+      ]
+    },
     "macos-aarch64": {
       "url": "https://github.com/acowork/vectorcraft-app/releases/download/v0.25.1-acowork/vectorcraft-0.25.1-macos-aarch64.app.zip",
       "sha256": "2d24bd7dc9f9068df17f7c613dd452b25ba9ae7214349df1a050c176b8fe604b",
