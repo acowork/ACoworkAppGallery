@@ -1,34 +1,41 @@
 #!/usr/bin/env python3
-"""Fill each entry's `package` / `packages` blocks from built `.app` artifacts.
+"""Fill each entry's `package` / `packages` blocks from the GitHub release.
+
+The release is the source of truth: the three platform builds are made on three
+different machines and only meet there, so nothing is read from a local build
+directory. `size` and `digest` (sha256) come from the release assets API — no
+asset is downloaded.
 
 Unsigned packages are fine (figcraft ships the same: `acowork-pack-app` output,
 no signing block — install then needs `apps.allow_unsigned = true` or
 `dev_mode`). What the entry must carry is the exact asset the release holds:
 
-    <dir>/<app>-<version>-<platform>.app
-    → https://github.com/acowork/<app>-app/releases/download/v<version>-acowork/<app>-<version>-<platform>.app.zip
+    <app>-<version>-<platform>.app.zip
+    → https://github.com/acowork/<app>-app/releases/download/v<version>-acowork/...
 
 One publisher, one app, several binaries is the normal case, so every platform
-that has an artifact on disk goes into `packages`, keyed by its platform token.
+asset the release carries goes into `packages`, keyed by its platform token.
 `package` stays as the primary build — today the Windows one — because a client
 that predates the `packages` map reads only that field, and dropping it would
 take the entry away from those installs.
 
 Usage:
-    python tools/set-package.py --dir ../build/packages [--dry-run]
+    python tools/set-package.py [--dry-run]
+    GITHUB_TOKEN=... python tools/set-package.py     # only if rate-limited
 
-Only apps whose artifact is actually present are touched, so it is safe to run
-once per app as each one finishes — and safe to run again when a second
-platform's artifact lands.
+Needs the release to exist and hold the asset: upload the Linux build to
+`v<version>-acowork` first, then run this.
 """
 
 import argparse
-import hashlib
 import io
 import json
+import os
 import pathlib
-import shutil
+import re
 import sys
+import urllib.error
+import urllib.request
 
 GALLERY = pathlib.Path(__file__).resolve().parent.parent / "apps" / "acowork"
 REPO_OWNER = "acowork"
@@ -38,28 +45,43 @@ PRIMARY_PLATFORM = "windows-x86_64"
 KNOWN_PLATFORMS = ("windows-x86_64", "linux-x86_64", "macos-aarch64", "macos-x86_64")
 
 
-def package_block(app: str, version: str, artifact: pathlib.Path, platform: str) -> dict:
-    data = artifact.read_bytes()
-    # The release asset is the `.app` renamed to `.app.zip` — no second compression:
-    # install-url hashes the downloaded bytes, which are exactly the `.app` bytes.
-    shutil.copyfile(artifact, pathlib.Path(str(artifact) + ".zip"))
+def release_assets(app: str, version: str) -> list[dict]:
+    """The assets of `v<version>-acowork`, or an empty list when there is no such release."""
+    url = f"https://api.github.com/repos/{REPO_OWNER}/{app}-app/releases/tags/v{version}-acowork"
+    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        req.add_header("Authorization", f"Bearer {token}")
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.load(resp).get("assets", [])
+    except urllib.error.HTTPError as e:
+        print(f"{app} {version}: release v{version}-acowork not readable ({e.code})", file=sys.stderr)
+        return []
+    except urllib.error.URLError as e:
+        print(f"{app} {version}: cannot reach GitHub ({e.reason})", file=sys.stderr)
+        return []
+
+
+def package_block(app: str, version: str, asset: dict, platform: str) -> dict:
+    digest = (asset.get("digest") or "").lower()
+    if not digest.startswith("sha256:"):
+        raise SystemExit(
+            f"{asset['name']}: the release asset carries no sha256 digest — "
+            "re-upload it, or the catalog would publish an unverified checksum"
+        )
     return {
-        "url": (
-            f"https://github.com/{REPO_OWNER}/{app}-app/releases/download/"
-            f"v{version}-acowork/{app}-{version}-{platform}.app.zip"
-        ),
-        "sha256": hashlib.sha256(data).hexdigest(),
-        "size_bytes": len(data),
+        "url": asset["browser_download_url"],
+        "sha256": digest[len("sha256:"):],
+        "size_bytes": asset["size"],
         "platforms": [platform],
     }
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dir", required=True, help="directory holding the built .app files")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
-    art_dir = pathlib.Path(args.dir)
 
     touched = 0
     for entry in sorted(GALLERY.iterdir()):
@@ -70,11 +92,12 @@ def main() -> int:
         app = manifest["id"]
         version = manifest["latest_version"]
 
+        assets = {a["name"]: a for a in release_assets(app, version)}
         builds: dict[str, dict] = {}
         for platform in KNOWN_PLATFORMS:
-            artifact = art_dir / f"{app}-{version}-{platform}.app"
-            if artifact.is_file():
-                builds[platform] = package_block(app, version, artifact, platform)
+            asset = assets.get(f"{app}-{version}-{platform}.app.zip")
+            if asset:
+                builds[platform] = package_block(app, version, asset, platform)
         if not builds:
             continue
 
@@ -98,7 +121,7 @@ def main() -> int:
         touched += 1
 
     if not touched:
-        print(f"no artifacts found in {art_dir}", file=sys.stderr)
+        print("no release assets found for any entry", file=sys.stderr)
         return 1
     print(f"{touched} entr{'y' if touched == 1 else 'ies'} updated" + (" (dry run)" if args.dry_run else ""))
     return 0
