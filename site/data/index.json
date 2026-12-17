@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T06:10:25Z",
+  "generated_at": "2026-12-17T06:32:53Z",
   "source": {
     "repository": "https://github.com/acowork/ACoworkAppGallery",
-    "commit": "baddf4630849ae6bcf097d6ac1e060bd9f07f187"
+    "commit": "ad796923dbf56ff8db5d2464b95c06b0e79b0c9c"
   },
   "apps": [
     {
@@ -96,6 +96,14 @@
           "size_bytes": 92472963,
           "platforms": [
             "windows-x86_64"
+          ]
+        },
+        "linux-x86_64": {
+          "url": "https://github.com/acowork/figcraft-app/releases/download/v0.20.0-acowork/figcraft-0.20.0-linux-x86_64.app.zip",
+          "sha256": "57b1ce3ec74af32d824953aa337db7bce8e1b55ecb6f84750e8be5881bea8228",
+          "size_bytes": 65392216,
+          "platforms": [
+            "linux-x86_64"
           ]
         },
         "macos-aarch64": {

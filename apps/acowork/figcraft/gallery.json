@@ -34,6 +34,14 @@
         "windows-x86_64"
       ]
     },
+    "linux-x86_64": {
+      "url": "https://github.com/acowork/figcraft-app/releases/download/v0.20.0-acowork/figcraft-0.20.0-linux-x86_64.app.zip",
+      "sha256": "57b1ce3ec74af32d824953aa337db7bce8e1b55ecb6f84750e8be5881bea8228",
+      "size_bytes": 65392216,
+      "platforms": [
+        "linux-x86_64"
+      ]
+    },
     "macos-aarch64": {
       "url": "https://github.com/acowork/figcraft-app/releases/download/v0.20.0-acowork/figcraft-0.20.0-macos-aarch64.app.zip",
       "sha256": "6dbca2647074a2198203365a6b4cb9b6dbfa6afd84c0a3b10b5ec0ef291226be",
