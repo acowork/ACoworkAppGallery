@@ -1,0 +1,64 @@
+name: esa-pages
+
+# 阿里云 ESA 的云构建只服务现成的静态站点：它跑不动本仓库的 Python 工具链，
+# 也不该为了国内站再走一遍 npm 默认构建。所以每次 main 变化，这里把 site/
+# 复制成一份国内站专用的快照推到 esa-pages 分支，ESA 项目监听该分支、
+# 构建命令留空、输出目录填 /。
+#
+# 国内站与源站的差异全部在这里定稿：站内互链换 .cn、canonical 换 .cn、
+# 备案号去掉 hidden。运行期不发散，国内站拿到的就是改好的 HTML。
+#
+# 这个分支只被 CI 整条覆盖，不接收人工提交。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: esa-pages
+  cancel-in-progress: true
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate the catalog
+        run: python3 tools/validate.py
+
+      - name: Build the .cn snapshot branch
+        run: |
+          rm -rf /tmp/esa-pages
+          mkdir -p /tmp/esa-pages
+          cp -R site/. /tmp/esa-pages/
+          rm -f /tmp/esa-pages/CNAME
+          python3 - <<'PY'
+          from pathlib import Path
+          SUBS = [
+              ("https://hub.acowork.ai", "https://hub.acowork.cn"),
+              ("https://gallery.acowork.ai", "https://gallery.acowork.cn"),
+              ("https://acowork.ai", "https://acowork.cn"),
+          ]
+          for p in Path("/tmp/esa-pages").rglob("*.html"):
+              s = p.read_text(encoding="utf-8")
+              for a, b in SUBS:
+                  s = s.replace(a, b)
+              s = s.replace(" data-icp hidden", " data-icp")
+              p.write_text(s, encoding="utf-8")
+          PY
+          cd /tmp/esa-pages
+          git init -q
+          git checkout -q -b esa-pages
+          git add -A
+          git -c user.name="acowork-ci" -c user.email="ci@acowork.ai" \
+              commit -q -m "site snapshot from ${GITHUB_SHA}"
+          git push --force \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            esa-pages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
