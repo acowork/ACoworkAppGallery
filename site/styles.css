@@ -13,10 +13,13 @@
   --brand-3: #ff8a3d;
   --brand-grad: linear-gradient(135deg, #f7c948 0%, #f0a92e 55%, #ff8a3d 100%);
   /* functional accent */
-  --accent:      #2563eb;
-  --mint:        #12b5a5;
-  --mint-deep:   #0b7c70;
-  --mint-soft:   #e3f6f1;
+  /* --accent is what links and focus rings use; --accent-solid is the pill
+     fill, which keeps the same blue in dark mode so its white text holds
+     contrast. Shared with the landing page and the Bot Hub. */
+  --accent:       #2563eb;
+  --accent-solid: #2563eb;
+  --accent-ink:   #ffffff;
+  --accent-soft:  #eaf1fe;
   --ok:          #1d8a5a;
   --warn:        #b45309;
   /* surfaces */
@@ -156,13 +159,13 @@ a:hover { text-decoration: underline; }
   transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
 }
 .card:hover {
-  border-color: color-mix(in srgb, var(--mint) 40%, var(--line-2));
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line-2));
   box-shadow: var(--shadow-card);
   transform: translateY(-1px);
 }
 .card[aria-selected="true"] {
-  border-color: var(--mint);
-  background: var(--mint-soft);
+  border-color: var(--accent);
+  background: var(--accent-soft);
   box-shadow: var(--shadow-soft);
 }
 .card__icon {
@@ -183,7 +186,7 @@ a:hover { text-decoration: underline; }
   border: 1px solid var(--line-2); border-radius: var(--radius-pill); padding: 1px 7px; color: var(--muted);
   background: var(--bg-2);
 }
-.pill--ok { color: var(--ok); border-color: rgba(29,138,90,.28); background: #e9f6f0; }
+.pill--ok { color: var(--accent-ink); border-color: var(--accent-solid); background: var(--accent-solid); }
 .pill--warn { color: var(--warn); border-color: rgba(180,83,9,.26); background: #fdf5e7; }
 
 .empty, .detail-empty { color: var(--muted); padding: 24px; text-align: center; }
@@ -293,7 +296,7 @@ html[data-theme="dark"] {
   --text:    hsl(0 0% 90%);
   --text-dim:hsl(0 0% 80%);
   --text-mute:hsl(0 0% 65%);
-  --mint-soft: hsl(166 45% 14%);
+  --accent-soft: hsl(222 40% 18%);
   --ok:      hsl(152 48% 52%);
   --warn:    hsl(45 96% 60%);
   --danger:  hsl(0 91% 71%);
@@ -302,6 +305,7 @@ html[data-theme="dark"] {
   --fg:      hsl(0 0% 90%);
   --muted:   hsl(0 0% 65%);
   --accent:  hsl(217 91% 68%);
+  --accent-solid: hsl(221 72% 48%);
   --shadow-soft: 0 1px 2px rgba(0,0,0,.4);
   --shadow-card: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.45);
   --shadow-lift: 0 2px 4px rgba(0,0,0,.5), 0 16px 40px rgba(0,0,0,.55);
@@ -316,7 +320,7 @@ html[data-theme="dark"] {
   transition: background .18s ease, color .18s ease;
 }
 .theme-toggle:hover { background: var(--bg-2); color: var(--text); }
-.theme-toggle:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .theme-toggle .icon-sun { display: none; }
 .theme-toggle .icon-moon { display: block; }
 html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
