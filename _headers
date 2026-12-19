@@ -1,0 +1,28 @@
+# Cloudflare Pages headers
+# https://developers.cloudflare.com/pages/configuration/headers/
+#
+# Declare Access-Control-Allow-Origin only once. Matching rules that both set
+# the same header get concatenated ("*, *"), which browsers reject as CORS.
+
+/*
+  X-Content-Type-Options: nosniff
+  Access-Control-Allow-Origin: *
+
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/gallery.js
+  Cache-Control: no-cache
+
+/styles.css
+  Cache-Control: no-cache
+
+/data/index.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: no-cache
+
+/apps/*
+  Cache-Control: public, max-age=0, must-revalidate
