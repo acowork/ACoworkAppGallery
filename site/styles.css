@@ -12,27 +12,33 @@
   --brand-2: #f0a92e;
   --brand-3: #ff8a3d;
   --brand-grad: linear-gradient(135deg, #f7c948 0%, #f0a92e 55%, #ff8a3d 100%);
+  /* theme — the quiet blue ramp, shared with the landing page: same hue as
+     the app's highlight, saturation pulled from 83% to ~56% so nothing shouts. */
+  --theme-1: #2f6ba4;
+  --theme-2: #3478b8;
+  --theme-3: #4a86bd;
+  --theme-grad: linear-gradient(135deg, #2f6ba4 0%, #3478b8 55%, #4a86bd 100%);
   /* functional accent */
   /* --accent is what links and focus rings use; --accent-solid is the pill
      fill, which keeps the same blue in dark mode so its white text holds
      contrast. Shared with the landing page and the Bot Hub. */
-  --accent:       #2563eb;
-  --accent-solid: #2563eb;
+  --accent:       #3478b8;
+  --accent-solid: #3478b8;
   --accent-ink:   #ffffff;
-  --accent-soft:  #eaf1fe;
-  --ok:          #1d8a5a;
-  --warn:        #b45309;
+  --accent-soft:  #eaf0f6;
+  --ok:          #3f7a5e;
+  --warn:        #a8703a;
   /* surfaces */
-  --bg:      #ffffff;
+  --bg:      #f9fafb;
   --panel:   #ffffff;
   --card:    #ffffff;
-  --bg-2:    #f7f8fa;
+  --bg-2:    #f2f4f7;
   --bg-3:    #eceef2;
   /* lines + text */
-  --line:    #ececef;
-  --line-2:  #e1e4ea;
-  --fg:      #171719;
-  --muted:   #5c6675;
+  --line:    #e8eaee;
+  --line-2:  #dfe3e9;
+  --fg:      #172033;
+  --muted:   #475467;
   /* one radius scale - mirrors the desktop/mobile clean-style tiers
      sm (10px): inline code, tags, chips
      md (14px): inputs, selects, small cards
@@ -72,7 +78,7 @@ a:hover { text-decoration: underline; }
 
 .nav {
   border-bottom: 1px solid var(--line);
-  background: rgba(255,255,255,.78);
+  background: rgba(249,250,251,.78);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   position: sticky; top: 0; z-index: 10;
@@ -112,7 +118,7 @@ a:hover { text-decoration: underline; }
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.25;
-  background: var(--brand-grad);
+  background: var(--theme-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -187,7 +193,7 @@ a:hover { text-decoration: underline; }
   background: var(--bg-2);
 }
 .pill--ok { color: var(--accent-ink); border-color: var(--accent-solid); background: var(--accent-solid); }
-.pill--warn { color: var(--warn); border-color: rgba(180,83,9,.26); background: #fdf5e7; }
+.pill--warn { color: var(--warn); border-color: rgba(168,112,58,.22); background: #faf4ea; }
 
 .empty, .detail-empty { color: var(--muted); padding: 24px; text-align: center; }
 
@@ -203,8 +209,8 @@ a:hover { text-decoration: underline; }
 .btn {
   display: inline-flex; align-items: center; gap: 6px;
   border: 1px solid transparent; border-radius: var(--radius-pill);
-  background: var(--brand-grad); color: #1a1500; padding: 7px 13px; font-size: 12px; font-weight: 600;
-  box-shadow: 0 6px 18px -8px rgba(240,169,46,.75);
+  background: var(--theme-grad); color: var(--accent-ink); padding: 7px 13px; font-size: 12px; font-weight: 600;
+  box-shadow: 0 6px 18px -8px rgba(52,120,184,.5);
 }
 .btn:hover { filter: brightness(1.06); text-decoration: none; }
 .btn--ghost {
@@ -277,7 +283,7 @@ select {
 /* capsule select — own chevron, inset from the edge (native one hugs the border) */
 select {
   -webkit-appearance: none; -moz-appearance: none; appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235c6675' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23475467' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
   background-size: 14px 14px;
@@ -288,25 +294,30 @@ select::-ms-expand { display: none; }
 /* ---------- dark surface: mirrors the desktop clean-style dark tokens ---------- */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg:      hsl(240 3.8% 8%);
+  --bg:      hsl(218 18% 8%);
   --bg-1:    hsl(240 5% 10%);
   --bg-2:    hsl(240 3.8% 12%);
   --bg-3:    hsl(240 3.8% 16.7%);
   --line:    hsl(0 0% 13%);
   --line-2:  hsl(0 0% 20%);
-  --text:    hsl(0 0% 90%);
-  --text-dim:hsl(0 0% 80%);
-  --text-mute:hsl(0 0% 65%);
-  --accent-soft: hsl(222 40% 18%);
-  --ok:      hsl(152 48% 52%);
-  --warn:    hsl(45 96% 60%);
-  --danger:  hsl(0 91% 71%);
-  --panel:   hsl(240 5% 10%);
-  --card:    hsl(240 3.8% 12%);
-  --fg:      hsl(0 0% 90%);
-  --muted:   hsl(0 0% 65%);
-  --accent:  hsl(217 91% 68%);
-  --accent-solid: hsl(221 72% 48%);
+  --text:    hsl(216 20% 92%);
+  --text-dim:hsl(216 16% 78%);
+  --text-mute:hsl(216 13% 64%);
+  --accent-soft: hsl(213 22% 20%);
+  --theme-1: hsl(209 40% 56%);
+  --theme-2: hsl(209 45% 66%);
+  --theme-3: hsl(209 50% 74%);
+  --theme-grad: linear-gradient(135deg, hsl(209 40% 56%) 0%, hsl(209 45% 66%) 55%, hsl(209 50% 74%) 100%);
+
+  --ok:      hsl(152 38% 55%);
+  --warn:    hsl(42 55% 62%);
+  --danger:  hsl(0 58% 68%);
+  --panel:   hsl(218 16% 11%);
+  --card:    hsl(218 15% 14%);
+  --fg:      hsl(216 20% 92%);
+  --muted:   hsl(216 13% 64%);
+  --accent:  hsl(209 45% 66%);
+  --accent-solid: hsl(209 42% 46%);
   --shadow-soft: 0 1px 2px rgba(0,0,0,.4);
   --shadow-card: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.45);
   --shadow-lift: 0 2px 4px rgba(0,0,0,.5), 0 16px 40px rgba(0,0,0,.55);
