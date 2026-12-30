@@ -209,6 +209,25 @@ async function main() {
   render();
 }
 
+/* --- Mobile menu toggle ---
+   The bar is shared with the main site, so the hamburger behaves the same
+   way there: one class on the header, aria-expanded on the button. */
+(function () {
+  var nav = document.querySelector(".nav");
+  var navToggle = document.getElementById("nav-toggle");
+  if (!nav || !navToggle) return;
+  navToggle.addEventListener("click", function () {
+    var open = nav.classList.toggle("is-menu-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+  });
+  nav.querySelectorAll(".nav__links a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      nav.classList.remove("is-menu-open");
+      navToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+})();
+
 main().catch((err) => {
   document.getElementById("count").textContent = "0";
   document.getElementById("detail-empty").textContent = `Failed to load catalog: ${err.message}`;
