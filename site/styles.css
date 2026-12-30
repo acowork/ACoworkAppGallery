@@ -77,6 +77,9 @@ body {
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* author rules beat the UA sheet, so [hidden] needs the !important here:
+   the language menu sets display:flex and would stay open otherwise. */
+[hidden] { display: none !important; }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0,0,0,0); border: 0;
@@ -386,15 +389,50 @@ html[data-theme="dark"] {
   display: inline-flex; align-items: center; justify-content: center;
   width: 38px; height: 38px; padding: 0; cursor: pointer;
   background: transparent; border: 1px solid var(--line-2);
-  border-radius: var(--radius-sm); color: var(--text-mute);
+  border-radius: var(--radius-sm); color: var(--muted);
   transition: background .18s ease, color .18s ease;
 }
-.theme-toggle:hover { background: var(--bg-2); color: var(--text); }
+.theme-toggle:hover { background: var(--bg-2); color: var(--fg); }
 .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .theme-toggle .icon-sun { display: none; }
 .theme-toggle .icon-moon { display: block; }
 html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* ---------- language switcher ----------
+   The same flat control as on the main site and the Bot Hub:
+   hairline border, one hover surface, a small panel that drops
+   from the button. */
+.lang { position: relative; }
+.lang__btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 38px; padding: 0 12px; cursor: pointer;
+  background: transparent; border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm); color: var(--muted);
+  font-size: .86rem; font-weight: 500; line-height: 1;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.lang__btn:hover, .lang.is-open .lang__btn { background: var(--bg-2); color: var(--fg); }
+.lang__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang__globe { display: block; width: 16px; height: 16px; }
+.lang__current { letter-spacing: .02em; white-space: nowrap; }
+.lang__menu {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 40;
+  min-width: 152px; padding: 6px;
+  display: flex; flex-direction: column; gap: 2px;
+  background: var(--panel); border: 1px solid var(--line-2);
+  border-radius: var(--radius); box-shadow: var(--shadow-card);
+}
+.lang__item {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; padding: 9px 12px; cursor: pointer;
+  background: transparent; border: 0; border-radius: var(--radius-pill);
+  color: var(--muted); font-size: .9rem; font-weight: 500; text-align: left;
+}
+.lang__item:hover { background: var(--bg-2); color: var(--fg); }
+.lang__item.is-active { color: var(--fg); font-weight: 600; }
+.lang__item.is-active::after { content: '✓'; color: var(--accent); font-size: .8rem; }
+.lang__item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 /* dark nav plate — the translucent white one reads as a glare band */
 html[data-theme="dark"] .nav { background: hsl(240 3.8% 8% / .78); }

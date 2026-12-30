@@ -20,6 +20,12 @@
 /styles.css
   Cache-Control: no-cache
 
+/i18n.js
+  Cache-Control: no-cache
+
+/locales/*
+  Cache-Control: no-cache
+
 /data/index.json
   Content-Type: application/json; charset=utf-8
   Cache-Control: no-cache

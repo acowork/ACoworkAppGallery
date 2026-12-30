@@ -1,5 +1,14 @@
 const INDEX_URL = new URL("./data/index.json", import.meta.url);
 
+/* The chrome around the catalog is translated (same runtime as the main
+   site and the Bot Hub); the app metadata and READMEs stay as their
+   authors wrote them. */
+function t(key, fallback, vars) {
+  const i18n = window.ACoworkI18n;
+  if (!i18n || !i18n.t) return fallback === undefined ? "" : fallback;
+  return i18n.t(key, fallback, vars);
+}
+
 function esc(s) {
   return String(s ?? "")
     .replace(/&/g, "&amp;")
@@ -113,7 +122,9 @@ function cardHtml(app, selected) {
   const icon = app.icon
     ? `<img class="card__icon" src="${esc(app.icon)}" alt="" />`
     : `<div class="card__icon card__icon--ph">${esc((app.name || "?").slice(0, 1).toUpperCase())}</div>`;
-  const pkg = app.package?.url ? "Installable" : "Catalog";
+  const pkg = app.package?.url
+    ? t("gal.installable", "Installable")
+    : t("gal.catalog", "Catalog");
   const pillClass = app.package?.url ? "pill pill--ok" : "pill";
   return `<button type="button" class="card" role="option" data-id="${esc(app.id)}" aria-selected="${selected ? "true" : "false"}">
     ${icon}
@@ -165,15 +176,17 @@ function showDetail(app) {
   }
   const pkg = document.getElementById("d-pkg");
   if (app.package?.url) {
-    pkg.textContent = "Desktop can install via package URL";
+    pkg.textContent = t("gal.installUrl", "Desktop can install via package URL");
     pkg.className = "pill pill--ok";
     pkg.hidden = false;
   } else {
-    pkg.textContent = "Packaging in progress — open the repository";
+    pkg.textContent = t("gal.packaging", "Packaging in progress — open the repository");
     pkg.className = "pill pill--warn";
     pkg.hidden = false;
   }
-  document.getElementById("d-readme").innerHTML = renderMarkdown(app.readme_md || "_No README._");
+  document.getElementById("d-readme").innerHTML = renderMarkdown(
+    app.readme_md || t("gal.noReadme", "_No README._"),
+  );
 }
 
 async function main() {
@@ -206,6 +219,8 @@ async function main() {
     render();
   });
   qEl.addEventListener("input", render);
+  // A language change redraws the cards: the install/catalog pill is chrome.
+  document.addEventListener("acowork:locale", () => render());
   render();
 }
 
@@ -230,6 +245,8 @@ async function main() {
 
 main().catch((err) => {
   document.getElementById("count").textContent = "0";
-  document.getElementById("detail-empty").textContent = `Failed to load catalog: ${err.message}`;
+  document.getElementById("detail-empty").textContent = t("gal.loadError", "Failed to load catalog: {msg}", {
+    msg: err.message,
+  });
   console.error(err);
 });
